@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "A car or other vehicle owned by the user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "make": { "type": "string" },
+        "model": { "type": "string" },
+        "year": { "type": "number" },
+        "licensePlate": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "make", "model", "licensePlate"]
+    },
+    "MaintenanceRecord": {
+      "title": "MaintenanceRecord",
+      "description": "A record of maintenance, service, tax, or MOT.",
+      "type": "object",
+      "properties": {
+        "vehicleId": { "type": "string" },
+        "type": { "type": "string", "enum": ["service", "maintenance", "tax", "mot", "insurance"] },
+        "date": { "type": "string", "format": "date" },
+        "expiryDate": { "type": "string", "format": "date" },
+        "reminderDaysBefore": { "type": "number" },
+        "description": { "type": "string" },
+        "documentUrl": { "type": "string" }
+      },
+      "required": ["vehicleId", "type", "date"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/vehicles/{vehicleId}": {
+      "schema": "Vehicle",
+      "description": "Vehicles owned by a user."
+    },
+    "/users/{userId}/vehicles/{vehicleId}/records/{recordId}": {
+      "schema": "MaintenanceRecord",
+      "description": "Maintenance records for a vehicle."
+    }
+  }
+}
